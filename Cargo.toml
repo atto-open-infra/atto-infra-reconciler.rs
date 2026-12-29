@@ -2,3 +2,12 @@
 name = "atto-infra-reconciler"
 version = "0.1.0"
 edition = "2021"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+atto-object-store = { git = "https://github.com/atto-open-infra/atto-object-store.rs.git", rev = "401689d9b568f9afca3654e0006a25e2abb3cc9c" }
+
+[dev-dependencies]
+tempfile = "3"
+atto-storage-sqlite = { git = "https://github.com/atto-open-infra/atto-storage-sqlite.rs.git", rev = "646abbd4d8d5e68bd003a4680af25a21c2bbd091" }

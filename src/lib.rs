@@ -1,6 +1,7 @@
-//! Pure deterministic desired-state diff. Provider operations are not executed here.
+//! Deterministic desired-state diff and resumable provider execution.
+pub mod executor;
 use std::collections::{BTreeMap, BTreeSet};
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq, serde::Serialize)]
 pub struct Resource {
     pub revision: u64,
     pub dependencies: BTreeSet<String>,
@@ -13,7 +14,7 @@ pub enum Error {
     InvalidRevision(String),
     RevisionRegression(String),
 }
-#[derive(Debug, PartialEq, Eq)]
+#[derive(Debug, PartialEq, Eq, serde::Serialize)]
 pub enum Action {
     Upsert(String),
     Delete(String),
